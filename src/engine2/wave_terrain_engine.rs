@@ -110,11 +110,12 @@ impl Engine for WaveTerrainEngine<'_> {
 
         // Use the "magic sine" algorithm to generate sin and cos functions for the
         // trajectory coordinates.
+        let n2 = out.len() * OVERSAMPLING;
         self.path.render_quadrature(
             f0 * SCALE,
             radius,
-            &mut self.temp_buffer_1,
-            &mut self.temp_buffer_2,
+            &mut self.temp_buffer_1[..n2],
+            &mut self.temp_buffer_2[..n2],
         );
 
         let offset =

@@ -89,6 +89,7 @@ impl Engine for StringEngine {
         out.fill(0.0);
         aux.fill(0.0);
 
+        let n = out.len();
         for i in 0..NUM_STRINGS {
             self.voice[i].render(
                 sustain && i == self.active_string,
@@ -98,8 +99,8 @@ impl Engine for StringEngine {
                 parameters.harmonics,
                 parameters.timbre * parameters.timbre,
                 parameters.morph,
-                &mut self.temp_buffer_1,
-                &mut self.temp_buffer_2,
+                &mut self.temp_buffer_1[..n],
+                &mut self.temp_buffer_2[..n],
                 out,
                 aux,
             );

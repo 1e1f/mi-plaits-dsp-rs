@@ -89,7 +89,7 @@ impl Engine for NoiseEngine {
         let q = 0.5 * semitones_to_ratio(parameters.morph * 120.0);
         let sync = trigger;
         self.clocked_noise[0].render(sync, clock_f, aux);
-        self.clocked_noise[1].render(sync, clock_f * f1 / f0, &mut self.temp_buffer);
+        self.clocked_noise[1].render(sync, clock_f * f1 / f0, &mut self.temp_buffer[..aux.len()]);
 
         let mut f0_modulation = ParameterInterpolator::new(&mut self.previous_f0, f0, out.len());
         let mut f1_modulation = ParameterInterpolator::new(&mut self.previous_f1, f1, out.len());

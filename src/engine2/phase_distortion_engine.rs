@@ -66,8 +66,9 @@ impl Engine for PhaseDistortionEngine {
         let amount = 8.0 * parameters.timbre * parameters.timbre * (1.0 - modulator_f * 3.8);
 
         // Upsample by 2x
-        let synced = &mut self.temp_buffer_1;
-        let free_running = &mut self.temp_buffer_2;
+        let n2 = out.len() * 2;
+        let synced = &mut self.temp_buffer_1[..n2];
+        let free_running = &mut self.temp_buffer_2[..n2];
         self.shaper
             .render(f0, modulator_f, pw, 0.0, amount, synced, true, true);
         self.modulator

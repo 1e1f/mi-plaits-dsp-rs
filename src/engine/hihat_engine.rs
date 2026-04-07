@@ -59,6 +59,7 @@ impl Engine for HihatEngine {
         let sustain = matches!(parameters.trigger, TriggerState::Unpatched);
         let trigger = matches!(parameters.trigger, TriggerState::RisingEdge);
 
+        let n = out.len();
         self.hi_hat_1.render(
             sustain,
             trigger,
@@ -67,8 +68,8 @@ impl Engine for HihatEngine {
             parameters.timbre,
             parameters.morph,
             parameters.harmonics,
-            &mut self.temp_buffer_1,
-            &mut self.temp_buffer_2,
+            &mut self.temp_buffer_1[..n],
+            &mut self.temp_buffer_2[..n],
             out,
             NoiseType::Square,
             VcaType::Swing,
@@ -76,6 +77,7 @@ impl Engine for HihatEngine {
             false,
         );
 
+        let n = aux.len();
         self.hi_hat_2.render(
             sustain,
             trigger,
@@ -84,8 +86,8 @@ impl Engine for HihatEngine {
             parameters.timbre,
             parameters.morph,
             parameters.harmonics,
-            &mut self.temp_buffer_1,
-            &mut self.temp_buffer_2,
+            &mut self.temp_buffer_1[..n],
+            &mut self.temp_buffer_2[..n],
             aux,
             NoiseType::RingMod,
             VcaType::Linear,

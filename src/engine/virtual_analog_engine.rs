@@ -148,7 +148,7 @@ impl Engine for VirtualAnalogEngine {
             square_pw,
             1.0,
             0.0,
-            &mut self.temp_buffer,
+            &mut self.temp_buffer[..out.len()],
             true,
             false,
         );

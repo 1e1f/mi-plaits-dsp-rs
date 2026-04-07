@@ -90,6 +90,7 @@ impl Engine for SpeechEngine<'_> {
         let trigger = matches!(parameters.trigger, TriggerState::RisingEdge);
 
         // Interpolates between the 3 models: naive, SAM, LPC.
+        let n = out.len();
         if group <= 2.0 {
             *already_enveloped = false;
 
@@ -101,7 +102,7 @@ impl Engine for SpeechEngine<'_> {
                     f0,
                     parameters.morph,
                     parameters.timbre,
-                    &mut self.temp_buffer_1,
+                    &mut self.temp_buffer_1[..n],
                     aux,
                     out,
                 );
@@ -127,8 +128,8 @@ impl Engine for SpeechEngine<'_> {
                 f0,
                 parameters.morph,
                 parameters.timbre,
-                &mut self.temp_buffer_1,
-                &mut self.temp_buffer_2,
+                &mut self.temp_buffer_1[..n],
+                &mut self.temp_buffer_2[..n],
             );
 
             blend = blend * blend * (3.0 - 2.0 * blend);

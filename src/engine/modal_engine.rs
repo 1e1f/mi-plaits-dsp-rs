@@ -66,6 +66,7 @@ impl Engine for ModalEngine {
         let sustain = matches!(parameters.trigger, TriggerState::Unpatched);
         let trigger = matches!(parameters.trigger, TriggerState::RisingEdge);
 
+        let n = out.len();
         self.voice.render(
             sustain,
             trigger,
@@ -74,8 +75,8 @@ impl Engine for ModalEngine {
             self.harmonics_lp,
             parameters.timbre,
             parameters.morph,
-            &mut self.temp_buffer_1,
-            &mut self.temp_buffer_2,
+            &mut self.temp_buffer_1[..n],
+            &mut self.temp_buffer_2[..n],
             out,
             aux,
         );
