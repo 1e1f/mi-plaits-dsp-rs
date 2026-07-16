@@ -11,10 +11,7 @@
 
 // Based on MIT-licensed code (c) 2016 by Emilie Gillet (emilie.o.gillet@gmail.com)
 
-#[allow(unused_imports)]
-use num_traits::float::Float;
-
-use super::{note_to_frequency, Engine, EngineParameters};
+use super::{Engine, EngineParameters, note_to_frequency};
 use crate::oscillator::oscillator::{Oscillator, OscillatorShape};
 use crate::oscillator::sine_oscillator::sine;
 use crate::resources::{fold::LUT_FOLD, fold::LUT_FOLD_2, waveshape::LOOKUP_TABLE_I16_TABLE};
@@ -37,9 +34,9 @@ impl WaveshapingEngine {
 }
 
 impl Engine for WaveshapingEngine {
-    fn init(&mut self, _sample_rate_hz: f32) {
-        self.slope.init();
-        self.triangle.init();
+    fn init(&mut self, sample_rate: f32) {
+        self.slope.init(sample_rate);
+        self.triangle.init(sample_rate);
         self.previous_shape = 0.0;
         self.previous_wavefolder_gain = 0.0;
         self.previous_overtone_gain = 0.0;

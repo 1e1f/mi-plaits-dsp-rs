@@ -1,8 +1,9 @@
 //! Tests for the voice module.
 
-mod wav_writer;
+mod common;
 
-use mi_plaits_dsp::voice::{Modulations, Patch, Voice, NUM_ENGINES};
+use common::*;
+use mi_plaits_dsp::voice::{Modulations, NUM_ENGINES, Patch, Voice};
 
 const SAMPLE_RATE: f32 = 48000.0;
 const BLOCK_SIZE: usize = 24;
@@ -59,8 +60,18 @@ fn all_engines() {
         }
     }
 
-    wav_writer::write("voice/all_engines.wav", &wav_data).ok();
-    wav_writer::write("voice/all_engines_aux.wav", &wav_data_aux).ok();
+    write_wav(
+        "voice/all_engines/all_engines.wav",
+        &wav_data,
+        SAMPLE_RATE as u32,
+    )
+    .ok();
+    write_wav(
+        "voice/all_engines/all_engines_aux.wav",
+        &wav_data_aux,
+        SAMPLE_RATE as u32,
+    )
+    .ok();
 }
 
 #[test]
@@ -116,6 +127,16 @@ fn all_engines_trigger() {
         }
     }
 
-    wav_writer::write("voice/all_engines_trigger.wav", &wav_data).ok();
-    wav_writer::write("voice/all_engines_trigger_aux.wav", &wav_data_aux).ok();
+    write_wav(
+        "voice/all_engines_trigger/all_engines_trigger.wav",
+        &wav_data,
+        SAMPLE_RATE as u32,
+    )
+    .ok();
+    write_wav(
+        "voice/all_engines_trigger/all_engines_trigger_aux.wav",
+        &wav_data_aux,
+        SAMPLE_RATE as u32,
+    )
+    .ok();
 }

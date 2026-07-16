@@ -2,16 +2,13 @@
 
 // Based on MIT-licensed code (c) 2016 by Emilie Gillet (emilie.o.gillet@gmail.com)
 
-#[allow(unused_imports)]
-use num_traits::float::Float;
-
 use crate::resources::svf::LUT_SVF_SHIFT;
 use crate::utils::delay_line::DelayLine;
 use crate::utils::filter::{DcBlocker, FilterMode, FrequencyApproximation, Svf};
 use crate::utils::parameter_interpolator::ParameterInterpolator;
 use crate::utils::random;
 use crate::utils::units::semitones_to_ratio;
-use crate::utils::{crossfade, interpolate, one_pole};
+use crate::utils::{crossfade, one_pole};
 
 pub const DELAY_LINE_SIZE: usize = 1024;
 
@@ -158,7 +155,14 @@ impl String {
         self.iir_damping_filter
             .set_f_q(damping_f, 0.5, FrequencyApproximation::Fast);
 
-        let damping_compensation = interpolate(&LUT_SVF_SHIFT, damping_cutoff, 1.0);
+        // `damping_cutoff` is in range `12.0 - 84.0`, so the shared `interpolate`
+        // function can't be used as it expects an index in range `0.0 - 1.0`.
+        let damping_compensation = {
+            let idx = damping_cutoff.clamp(0.0, (LUT_SVF_SHIFT.len() - 2) as f32);
+            let i = idx as usize;
+            let frac = idx - i as f32;
+            LUT_SVF_SHIFT[i] + (LUT_SVF_SHIFT[i + 1] - LUT_SVF_SHIFT[i]) * frac
+        };
 
         // Linearly interpolate delay time.
         let mut delay_modulation =
